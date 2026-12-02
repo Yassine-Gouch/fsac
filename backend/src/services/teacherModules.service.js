@@ -17,26 +17,39 @@ const assignTeacherToModule = (teacher_id, module_id) => {
 // GET
 const getTeacherModules = () => {
   return new Promise((resolve, reject) => {
+
     db.query(
       `
       SELECT
-        u.id,
-        u.first_name,
-        u.last_name,
-        GROUP_CONCAT(m.name SEPARATOR ', ') AS modules
+        tm.id,
+        CONCAT(
+          u.first_name,
+          ' ',
+          u.last_name
+        ) AS teacher,
+        m.name AS module
+
       FROM teacher_modules tm
-      JOIN users u ON tm.teacher_id = u.id
-      JOIN modules m ON tm.module_id = m.id
-      GROUP BY u.id, u.first_name, u.last_name
+
+      JOIN users u
+      ON tm.teacher_id = u.id
+
+      JOIN modules m
+      ON tm.module_id = m.id
+
+      ORDER BY tm.id
       `,
       (err, results) => {
+
         if (err) return reject(err);
+
         resolve(results);
+
       }
     );
+
   });
 };
-
 // DELETE
 const deleteTeacherModule = (id) => {
   return new Promise((resolve, reject) => {

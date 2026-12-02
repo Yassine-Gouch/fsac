@@ -26,24 +26,42 @@ module.exports = {
 
 
 const createUser = (userData) => {
+
   return new Promise((resolve, reject) => {
+
     db.query(
-      `INSERT INTO users
-      (first_name,last_name,email,password,role)
-      VALUES (?,?,?,?,?)`,
+      `
+      INSERT INTO users
+      (
+        first_name,
+        last_name,
+        email,
+        password,
+        role,
+        filiere_id
+      )
+      VALUES (?,?,?,?,?,?)
+      `,
       [
         userData.first_name,
         userData.last_name,
         userData.email,
         userData.password,
         userData.role,
+        userData.filiere_id || null
       ],
       (err, result) => {
-        if (err) return reject(err);
+
+        if (err)
+          return reject(err);
+
         resolve(result);
+
       }
     );
+
   });
+
 };
 module.exports = {
   getAllUsers,

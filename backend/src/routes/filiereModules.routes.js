@@ -1,18 +1,41 @@
 const express = require("express");
+
 const router = express.Router();
 
-const verifyToken = require("../middlewares/auth.middleware");
+const verifyToken =
+require("../middlewares/auth.middleware");
 
 const {
   createAssignment,
   getAssignments,
   deleteAssignment,
-} = require("../controllers/filiereModules.controller");
+  getModulesForFiliere
+} = require(
+  "../controllers/filiereModules.controller"
+);
 
-router.get("/", verifyToken, getAssignments);
+router.get(
+  "/",
+  verifyToken,
+  getAssignments
+);
 
-router.post("/", verifyToken, createAssignment);
+router.get(
+  "/filiere/:id",
+  verifyToken,
+  getModulesForFiliere
+);
 
-router.delete("/:id", verifyToken, deleteAssignment);
+router.post(
+  "/",
+  verifyToken,
+  createAssignment
+);
+
+router.delete(
+  "/:id",
+  verifyToken,
+  deleteAssignment
+);
 
 module.exports = router;

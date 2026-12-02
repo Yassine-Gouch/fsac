@@ -8,8 +8,13 @@ const {
   addEvaluation,
   updateEvaluationById,
   deleteEvaluationById,
+  getMyEvaluations
 } = require("../controllers/evaluations.controller");
-
+router.get(
+  '/my-evaluations',
+  verifyToken,
+  getMyEvaluations
+);
 router.get("/", verifyToken, getEvaluations);
 
 router.post("/", verifyToken, addEvaluation);

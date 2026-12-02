@@ -1,5 +1,6 @@
 const {
   getAllOptions,
+  getOptionsByQuestion,
   createOption,
   updateOption,
   deleteOption,
@@ -15,7 +16,27 @@ const getOptions = async (req, res) => {
     });
   }
 };
+const getOptionsForQuestion =
+async (req, res) => {
 
+  try {
+
+    const options =
+      await getOptionsByQuestion(
+        req.params.id
+      );
+
+    res.json(options);
+
+  } catch (error) {
+
+    res.status(500).json({
+      message: error.message
+    });
+
+  }
+
+};
 const addOption = async (req, res) => {
   try {
     await createOption(req.body);
@@ -62,8 +83,11 @@ const deleteOptionById = async (req, res) => {
   }
 };
 
+
+
 module.exports = {
   getOptions,
+  getOptionsForQuestion,
   addOption,
   updateOptionById,
   deleteOptionById,

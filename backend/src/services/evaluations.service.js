@@ -6,11 +6,27 @@ const getAllEvaluations = () => {
     db.query(
       `
       SELECT
-        e.*,
-        m.name AS module_name
-      FROM evaluations e
-      JOIN modules m ON e.module_id = m.id
-      ORDER BY e.id DESC
+
+e.*,
+
+m.name AS module_name,
+
+f.name AS filiere_name
+
+FROM evaluations e
+
+JOIN modules m
+ON e.module_id = m.id
+
+JOIN teacher_assignments ta
+ON ta.module_id = e.module_id
+
+AND ta.teacher_id = e.teacher_id
+
+JOIN filieres f
+ON ta.filiere_id = f.id
+
+ORDER BY e.id DESC
       `,
       (err, results) => {
         if (err) return reject(err);
@@ -19,7 +35,45 @@ const getAllEvaluations = () => {
     );
   });
 };
+const getStudentEvaluations =
+(studentId) => {
 
+  return new Promise(
+    (resolve, reject) => {
+
+      db.query(
+        `
+        SELECT DISTINCT
+          e.*,
+          m.name AS module_name
+        FROM evaluations e
+
+        JOIN evaluation_filieres ef
+          ON e.id = ef.evaluation_id
+
+        JOIN users u
+          ON ef.filiere_id = u.filiere_id
+
+        JOIN modules m
+          ON e.module_id = m.id
+
+        WHERE u.id = ?
+        `,
+        [studentId],
+        (err, results) => {
+
+          if (err)
+            return reject(err);
+
+          resolve(results);
+
+        }
+      );
+
+    }
+  );
+
+};
 // CREATE
 const createEvaluation = (data) => {
   return new Promise((resolve, reject) => {
@@ -113,4 +167,5 @@ module.exports = {
   createEvaluation,
   updateEvaluation,
   deleteEvaluation,
+  getStudentEvaluations,
 };

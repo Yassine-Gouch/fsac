@@ -5,11 +5,18 @@ const verifyToken = require("../middlewares/auth.middleware");
 
 const {
   getOptions,
+  getOptionsForQuestion,
   addOption,
   updateOptionById,
   deleteOptionById,
-} = require("../controllers/options.controller");
-
+} = require(
+  "../controllers/options.controller"
+);
+router.get(
+  "/question/:id",
+  verifyToken,
+  getOptionsForQuestion
+);
 router.get("/", verifyToken, getOptions);
 
 router.post("/", verifyToken, addOption);

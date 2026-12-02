@@ -18,24 +18,46 @@ const getAttempts = async (req, res) => {
   }
 };
 
-const addAttempt = async (req, res) => {
-  try {
-    const { student_id, evaluation_id } = req.body;
+const addAttempt = async (
+  req,
+  res
+) => {
 
-    await createAttempt(
-      student_id,
-      evaluation_id
-    );
+  try {
+
+    const evaluation_id =
+      req.body.evaluation_id;
+
+    const student_id =
+      req.user.id;
+
+    const result =
+      await createAttempt(
+        student_id,
+        evaluation_id
+      );
 
     res.status(201).json({
-      message: "Attempt created successfully",
+      attempt_id:
+        result.insertId
     });
+
   } catch (error) {
+
+    console.log(error);
+
     res.status(500).json({
-      message: error.message,
+      message:
+        error.message
     });
+
   }
+
 };
+
+
+
+
 
 const submitAttemptById = async (req, res) => {
   try {

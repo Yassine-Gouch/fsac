@@ -3,6 +3,7 @@ const {
   createEvaluation,
   updateEvaluation,
   deleteEvaluation,
+  getStudentEvaluations,
 } = require("../services/evaluations.service");
 
 const getEvaluations = async (req, res) => {
@@ -29,7 +30,29 @@ const addEvaluation = async (req, res) => {
     });
   }
 };
+const getMyEvaluations =
+async (req,res) => {
 
+  try {
+
+    const evaluations =
+      await getStudentEvaluations(
+        req.user.id
+      );
+
+    res.json(
+      evaluations
+    );
+
+  } catch(error) {
+
+    res.status(500).json({
+      message:error.message
+    });
+
+  }
+
+};
 const updateEvaluationById = async (req, res) => {
   try {
     const { id } = req.params;
@@ -67,4 +90,5 @@ module.exports = {
   addEvaluation,
   updateEvaluationById,
   deleteEvaluationById,
+  getMyEvaluations
 };

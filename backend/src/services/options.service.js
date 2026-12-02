@@ -46,6 +46,33 @@ const createOption = (data) => {
     );
   });
 };
+const getOptionsByQuestion =
+(questionId) => {
+
+  return new Promise(
+    (resolve, reject) => {
+
+      db.query(
+        `
+        SELECT *
+        FROM options
+        WHERE question_id = ?
+        `,
+        [questionId],
+        (err, results) => {
+
+          if (err)
+            return reject(err);
+
+          resolve(results);
+
+        }
+      );
+
+    }
+  );
+
+};
 
 // UPDATE
 const updateOption = (id, data) => {
@@ -90,4 +117,5 @@ module.exports = {
   createOption,
   updateOption,
   deleteOption,
+  getOptionsByQuestion
 };

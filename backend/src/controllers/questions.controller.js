@@ -1,9 +1,11 @@
 const {
   getAllQuestions,
+  getQuestionsByEvaluation,
   createQuestion,
   updateQuestion,
-  deleteQuestion,
-} = require("../services/questions.service");
+  deleteQuestion
+}
+ = require("../services/questions.service");
 
 const getQuestions = async (req, res) => {
   try {
@@ -61,10 +63,31 @@ const deleteQuestionById = async (req, res) => {
     });
   }
 };
+const getQuestionsForEvaluation =
+async (req, res) => {
 
+  try {
+
+    const questions =
+      await getQuestionsByEvaluation(
+        req.params.id
+      );
+
+    res.json(questions);
+
+  } catch (error) {
+
+    res.status(500).json({
+      message: error.message
+    });
+
+  }
+
+};
 module.exports = {
   getQuestions,
+  getQuestionsForEvaluation,
   addQuestion,
   updateQuestionById,
-  deleteQuestionById,
+  deleteQuestionById
 };
