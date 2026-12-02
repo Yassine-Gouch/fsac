@@ -1,0 +1,117 @@
+<div class="dashboard">
+
+  <div class="header">
+
+    <h1>
+      🎓 Student Dashboard
+    </h1>
+
+    <p>
+      Welcome to your exam platform
+    </p>
+
+  </div>
+
+  <div class="cards">
+
+    <div class="card modules">
+
+      <h3>
+        📚 Modules
+      </h3>
+
+      <h2>
+        {{ modules }}
+      </h2>
+
+    </div>
+
+    <div class="card evaluations">
+
+      <h3>
+        📝 Evaluations
+      </h3>
+
+      <h2>
+        {{ evaluations }}
+      </h2>
+
+    </div>
+
+    <div class="card attempts">
+
+      <h3>
+        ✅ Attempts
+      </h3>
+
+      <h2>
+        {{ attempts }}
+      </h2>
+
+    </div>
+
+    <div class="card score">
+
+      <h3>
+        🏆 Average Score
+      </h3>
+
+      <h2>
+        {{ average_score }}
+      </h2>
+
+    </div>
+
+  </div>
+
+  <div class="actions">
+
+    <button
+      class="action-btn"
+      (click)="goToEvaluations()"
+    >
+      📝 My Evaluations
+    </button>
+
+    <button
+      class="action-btn"
+      (click)="goToResults()"
+    >
+      📊 My Results
+    </button>
+
+    <button
+      class="action-btn"
+      (click)="goToProfile()"
+    >
+      👤 My Profile
+    </button>
+
+    <button
+      class="logout-btn"
+      (click)="logout()"
+    >
+      🚪 Logout
+    </button>
+
+  </div>
+
+  <div class="info-card">
+
+    <h2>
+      Quick Summary
+    </h2>
+
+    <p>
+      You currently have
+      <strong>{{ evaluations }}</strong>
+      available evaluation(s),
+      <strong>{{ attempts }}</strong>
+      completed attempt(s)
+      and an average score of
+      <strong>{{ average_score }}</strong>.
+    </p>
+
+  </div>
+
+</div>

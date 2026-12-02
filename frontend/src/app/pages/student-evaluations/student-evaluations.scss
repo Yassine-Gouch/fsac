@@ -1,0 +1,53 @@
+.page {
+
+  padding: 30px;
+
+}
+
+.evaluation-card {
+
+  background: white;
+
+  padding: 25px;
+
+  margin-top: 20px;
+
+  border-radius: 15px;
+
+  box-shadow:
+    0 10px 20px
+    rgba(0,0,0,.08);
+
+}
+
+.evaluation-card h2 {
+
+  margin-bottom: 15px;
+
+  color: #2563eb;
+
+}
+
+.evaluation-card p {
+
+  margin-bottom: 8px;
+
+}
+
+.start-btn {
+
+  margin-top: 15px;
+
+  background: #22c55e;
+
+  color: white;
+
+  border: none;
+
+  padding: 12px 20px;
+
+  border-radius: 10px;
+
+  cursor: pointer;
+
+}

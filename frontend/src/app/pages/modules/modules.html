@@ -1,0 +1,109 @@
+<div class="modules-page">
+
+  <div class="header">
+
+    <h1>Modules Management</h1>
+
+    <p>
+      Create, update and manage modules
+    </p>
+
+  </div>
+
+  <div class="form-card">
+
+    <h2>
+      {{ selectedModuleId ? 'Update Module' : 'Add Module' }}
+    </h2>
+
+    <input
+      type="text"
+      [(ngModel)]="name"
+      placeholder="Module Name"
+    >
+
+    <div class="buttons">
+
+      @if(selectedModuleId){
+
+      <button
+        class="update-btn"
+        (click)="updateModule()"
+      >
+        Update Module
+      </button>
+
+      }
+
+      @else {
+
+      <button
+        class="add-btn"
+        (click)="addModule()"
+      >
+        Add Module
+      </button>
+
+      }
+
+    </div>
+
+  </div>
+
+  <div class="table-card">
+
+    <table>
+
+      <thead>
+
+        <tr>
+
+          <th>ID</th>
+
+          <th>Name</th>
+
+          <th>Actions</th>
+
+        </tr>
+
+      </thead>
+
+      <tbody>
+
+        @for(module of modules; track module.id){
+
+        <tr>
+
+          <td>{{ module.id }}</td>
+
+          <td>{{ module.name }}</td>
+
+          <td>
+
+            <button
+              class="edit-btn"
+              (click)="selectModule(module)"
+            >
+              Edit
+            </button>
+
+            <button
+              class="delete-btn"
+              (click)="deleteModule(module.id)"
+            >
+              Delete
+            </button>
+
+          </td>
+
+        </tr>
+
+        }
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+</div>

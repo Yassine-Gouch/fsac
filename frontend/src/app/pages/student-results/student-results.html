@@ -1,0 +1,48 @@
+<div
+  *ngIf="result"
+  class="result-page"
+>
+
+  <div class="result-card">
+
+    <h1>
+      🎉 Exam Result
+    </h1>
+
+    <h2>
+      {{ result.evaluation }}
+    </h2>
+
+    <h3>
+      Score :
+      {{ result.score }}
+      /
+      {{ result.total_score }}
+    </h3>
+
+    <h3>
+      Percentage :
+      {{ result.percentage }}%
+    </h3>
+
+    <h2
+      class="success"
+      *ngIf="
+      result.percentage >= 50
+      "
+    >
+      ✅ PASSED
+    </h2>
+
+    <h2
+      class="failed"
+      *ngIf="
+      result.percentage < 50
+      "
+    >
+      ❌ FAILED
+    </h2>
+
+  </div>
+
+</div>

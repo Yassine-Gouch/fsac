@@ -1,0 +1,283 @@
+
+<div class="questions-page">
+
+  <div class="header">
+
+    <h1>
+      Questions
+    </h1>
+
+    <p>
+      Manage evaluation questions
+    </p>
+
+  </div>
+
+  <div class="form-card">
+
+    <h2>
+
+      {{
+      selectedId
+      ? 'Update Question'
+      : 'New Question'
+      }}
+
+    </h2>
+
+    <textarea
+      rows="4"
+      placeholder="Question Text"
+      [(ngModel)]="question_text"
+    ></textarea>
+
+    <select
+      [(ngModel)]="question_type"
+    >
+
+      <option value="QCM_SINGLE">
+        QCM Single
+      </option>
+
+      <option value="QCM_MULTIPLE">
+        QCM Multiple
+      </option>
+
+      <option value="TRUE_FALSE">
+        True / False
+      </option>
+
+      <option value="SHORT_ANSWER">
+        Short Answer
+      </option>
+
+    </select>
+
+    <input
+      type="number"
+      placeholder="Points"
+      [(ngModel)]="points"
+    >
+
+    <!-- QCM SINGLE -->
+
+    @if(question_type === 'QCM_SINGLE'){
+
+    <div class="options-box">
+
+      <h3>Options</h3>
+
+      @for(
+      option of options;
+      track $index
+      ){
+
+      <div class="option-row">
+
+        <input
+          type="text"
+          [placeholder]="
+          'Choice ' + ($index + 1)
+          "
+          [(ngModel)]="
+          option.option_text
+          "
+        >
+
+        <input
+          type="radio"
+          name="singleCorrect"
+          (change)="
+          setSingleCorrect(
+          $index
+          )
+          "
+        >
+
+      </div>
+
+      }
+
+    </div>
+
+    }
+
+    <!-- QCM MULTIPLE -->
+
+    @if(question_type === 'QCM_MULTIPLE'){
+
+    <div class="options-box">
+
+      <h3>Options</h3>
+
+      @for(
+      option of options;
+      track $index
+      ){
+
+      <div class="option-row">
+
+        <input
+          type="text"
+          [placeholder]="
+          'Choice ' + ($index + 1)
+          "
+          [(ngModel)]="
+          option.option_text
+          "
+        >
+
+        <input
+          type="checkbox"
+          [(ngModel)]="
+          option.is_correct
+          "
+        >
+
+      </div>
+
+      }
+
+    </div>
+
+    }
+
+    <!-- TRUE FALSE -->
+
+    @if(question_type === 'TRUE_FALSE'){
+
+    <div class="true-false-box">
+
+      <label>
+
+        <input
+          type="radio"
+          value="TRUE"
+          name="trueFalse"
+          [(ngModel)]="
+          correctAnswer
+          "
+        >
+
+        TRUE
+
+      </label>
+
+      <label>
+
+        <input
+          type="radio"
+          value="FALSE"
+          name="trueFalse"
+          [(ngModel)]="
+          correctAnswer
+          "
+        >
+
+        FALSE
+
+      </label>
+
+    </div>
+
+    }
+
+    <!-- SHORT ANSWER -->
+
+    @if(question_type === 'SHORT_ANSWER'){
+
+    <div class="info-box">
+
+      This question will be
+      corrected manually by
+      the teacher.
+
+    </div>
+
+    }
+
+    @if(selectedId){
+
+    <button
+      class="update-btn"
+      (click)="updateQuestion()"
+    >
+      Update Question
+    </button>
+
+    } @else {
+
+    <button
+      class="create-btn"
+      (click)="addQuestion()"
+    >
+      Add Question
+    </button>
+
+    }
+
+  </div>
+
+  <div class="table-card">
+
+    <table>
+
+      <thead>
+
+      <tr>
+
+        <th>Question</th>
+
+        <th>Type</th>
+
+        <th>Points</th>
+
+        <th>Actions</th>
+
+      </tr>
+
+      </thead>
+
+      <tbody>
+
+  <tr *ngFor="let question of questions">
+
+    <td>
+      {{ question.question_text }}
+    </td>
+
+    <td>
+      {{ question.question_type }}
+    </td>
+
+    <td>
+      {{ question.points }}
+    </td>
+
+    <td>
+
+      <button
+        class="edit-btn"
+        (click)="selectQuestion(question)"
+      >
+        Edit
+      </button>
+
+      <button
+        class="delete-btn"
+        (click)="deleteQuestion(question.id)"
+      >
+        Delete
+      </button>
+
+    </td>
+
+  </tr>
+
+</tbody>
+
+    </table>
+
+  </div>
+
+</div>

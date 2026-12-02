@@ -1,0 +1,150 @@
+<div class="filiere-modules-page">
+
+  <div class="header">
+
+    <h1>Filière Modules</h1>
+
+    <p>
+      Assign modules to filières
+    </p>
+
+  </div>
+
+  <div class="form-card">
+
+    <h2>
+      New Assignment
+    </h2>
+
+    <div class="form-grid">
+
+      <select
+        [(ngModel)]="filiere_id"
+      >
+
+        <option value="">
+          Select Filière
+        </option>
+
+        @for(
+          filiere of filieres;
+          track filiere.id
+        ){
+
+        <option
+          [value]="filiere.id"
+        >
+
+          {{ filiere.name }}
+
+        </option>
+
+        }
+
+      </select>
+
+      <select
+        [(ngModel)]="module_id"
+      >
+
+        <option value="">
+          Select Module
+        </option>
+
+        @for(
+          module of modules;
+          track module.id
+        ){
+
+        <option
+          [value]="module.id"
+        >
+
+          {{ module.name }}
+
+        </option>
+
+        }
+
+      </select>
+
+    </div>
+
+    <button
+      class="add-btn"
+      (click)="addAssignment()"
+    >
+      Assign Module
+    </button>
+
+  </div>
+
+  <div class="table-card">
+
+    <h2>
+      Assigned Modules
+    </h2>
+
+    <table>
+
+      <thead>
+
+        <tr>
+
+          <th>ID</th>
+
+          <th>Filière</th>
+
+          <th>Module</th>
+
+          <th>Action</th>
+
+        </tr>
+
+      </thead>
+
+      <tbody>
+
+        @for(
+          assignment of assignments;
+          track assignment.id
+        ){
+
+        <tr>
+
+          <td>
+            {{ assignment.id }}
+          </td>
+
+          <td>
+            {{ assignment.filiere }}
+          </td>
+
+          <td>
+            {{ assignment.module }}
+          </td>
+
+          <td>
+
+            <button
+              class="delete-btn"
+              (click)="deleteAssignment(
+                assignment.id
+              )"
+            >
+              Delete
+            </button>
+
+          </td>
+
+        </tr>
+
+        }
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+</div>

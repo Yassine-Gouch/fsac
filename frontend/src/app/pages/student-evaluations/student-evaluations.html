@@ -1,0 +1,49 @@
+<div class="page">
+
+  <h1>
+    📝 My Evaluations
+  </h1>
+
+  <div
+    class="evaluation-card"
+    *ngFor="
+      let evaluation
+      of evaluations
+    "
+  >
+
+    <h2>
+      {{ evaluation.title }}
+    </h2>
+
+    <p>
+      <strong>Module:</strong>
+      {{ evaluation.module_name }}
+    </p>
+
+    <p>
+      <strong>Type:</strong>
+      {{ evaluation.type }}
+    </p>
+
+    <p>
+      <strong>Duration:</strong>
+      {{ evaluation.duration }}
+      min
+    </p>
+
+    <p>
+      <strong>Total Score:</strong>
+      {{ evaluation.total_score }}
+    </p>
+
+    <button
+      class="start-btn"
+      (click)="startExam(evaluation)"
+    >
+      🚀 Start Exam
+    </button>
+
+  </div>
+
+</div>

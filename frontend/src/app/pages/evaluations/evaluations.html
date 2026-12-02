@@ -1,0 +1,203 @@
+<div class="evaluations-page">
+
+  <div class="header">
+
+    <h1>
+      Evaluations
+    </h1>
+
+    <p>
+      Create & manage evaluations
+    </p>
+
+  </div>
+
+  <div class="form-card">
+
+    <h2>
+
+      {{
+      selectedId
+      ? 'Update Evaluation'
+      : 'Create Evaluation'
+      }}
+
+    </h2>
+
+    <input
+      type="text"
+      placeholder="Title"
+      [(ngModel)]="title"
+    >
+
+    <select
+      [(ngModel)]="type"
+    >
+
+      <option value="CONTROLE">
+        CONTROLE
+      </option>
+
+      <option value="EXAMEN">
+        EXAMEN
+      </option>
+
+    </select>
+
+    <textarea
+      placeholder="Description"
+      [(ngModel)]="description"
+    ></textarea>
+
+    <input
+      type="number"
+      placeholder="Duration"
+      [(ngModel)]="duration"
+    >
+
+    <input
+      type="number"
+      placeholder="Total Score"
+      [(ngModel)]="total_score"
+    >
+
+    <input
+      type="date"
+      [(ngModel)]="start_date"
+    >
+
+    <input
+      type="date"
+      [(ngModel)]="end_date"
+    >
+
+    <select
+      [(ngModel)]="module_id"
+    >
+
+      <option value="">
+        Select Module
+      </option>
+
+      @for(
+      m of teacherModules;
+      track m.id
+      ){
+
+      <option
+        [value]="m.module_id"
+      >
+
+        {{ m.filiere_name }}
+        -
+        {{ m.module_name }}
+
+      </option>
+
+      }
+
+    </select>
+
+    @if(selectedId){
+
+    <button
+      class="update-btn"
+      (click)="updateEvaluation()"
+    >
+      Update Evaluation
+    </button>
+
+    } @else {
+
+    <button
+      class="create-btn"
+      (click)="addEvaluation()"
+    >
+      Create Evaluation
+    </button>
+
+    }
+
+  </div>
+
+  <div class="table-card">
+
+    <table>
+
+      <thead>
+
+      <tr>
+
+        <th>Title</th>
+
+        <th>Type</th>
+
+        <th>Course</th>
+
+        <th>Duration</th>
+
+        <th>Score</th>
+
+        <th>Actions</th>
+
+      </tr>
+
+      </thead>
+
+     <tbody>
+
+  <tr *ngFor="let evaluation of evaluations">
+
+    <td>
+      {{ evaluation.title }}
+    </td>
+
+    <td>
+      {{ evaluation.type }}
+    </td>
+
+    <td>
+      {{ evaluation.filiere_name }}
+      -
+      {{ evaluation.module_name }}
+    </td>
+
+    <td>
+      {{ evaluation.duration }}
+      min
+    </td>
+
+    <td>
+      {{ evaluation.total_score }}
+    </td>
+
+    <td>
+
+      <button
+        class="edit-btn"
+        (click)="selectEvaluation(evaluation)">
+        Edit
+      </button>
+
+      <button
+        class="delete-btn"
+        (click)="deleteEvaluation(evaluation.id)">
+        Delete
+      </button>
+
+      <button
+        class="questions-btn"
+        (click)="openQuestions(evaluation.id)">
+        Questions
+      </button>
+
+    </td>
+
+  </tr>
+
+</tbody>
+    </table>
+
+  </div>
+
+</div>

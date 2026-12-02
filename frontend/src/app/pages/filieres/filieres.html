@@ -1,0 +1,128 @@
+<div class="filieres-page">
+
+  <div class="header">
+
+    <h1>Filières Management</h1>
+
+    <p>
+      Create, update and manage filières
+    </p>
+
+  </div>
+
+  <div class="form-card">
+
+    <h2>
+      {{ selectedFiliereId ? 'Update Filière' : 'Add Filière' }}
+    </h2>
+
+    <div class="form-grid">
+
+      <input
+        type="text"
+        [(ngModel)]="name"
+        placeholder="Filière Name"
+      />
+
+    </div>
+
+    <div class="buttons">
+
+      @if(selectedFiliereId){
+
+      <button
+        class="update-btn"
+        (click)="updateFiliere()"
+      >
+        Update Filière
+      </button>
+
+      <button
+        class="cancel-btn"
+        (click)="selectedFiliereId = null; name = ''"
+      >
+        Cancel
+      </button>
+
+      }
+
+      @else {
+
+      <button
+        class="add-btn"
+        (click)="addFiliere()"
+      >
+        Add Filière
+      </button>
+
+      }
+
+    </div>
+
+  </div>
+
+  <div class="table-card">
+
+    <h2>
+      Filières List
+    </h2>
+
+    <table>
+
+      <thead>
+
+        <tr>
+
+          <th>ID</th>
+
+          <th>Name</th>
+
+          <th>Actions</th>
+
+        </tr>
+
+      </thead>
+
+      <tbody>
+
+        @for(filiere of filieres; track filiere.id){
+
+        <tr>
+
+          <td>
+            {{ filiere.id }}
+          </td>
+
+          <td>
+            {{ filiere.name }}
+          </td>
+
+          <td>
+
+            <button
+              class="edit-btn"
+              (click)="selectFiliere(filiere)"
+            >
+              Edit
+            </button>
+
+            <button
+              class="delete-btn"
+              (click)="deleteFiliere(filiere.id)"
+            >
+              Delete
+            </button>
+
+          </td>
+
+        </tr>
+
+        }
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+</div>

@@ -1,0 +1,147 @@
+<div class="teacher-modules-page">
+
+  <div class="header">
+
+    <h1>Teacher Assignment</h1>
+
+    <p>
+      Assign teacher to module in a filière
+    </p>
+
+  </div>
+
+  <div class="form-card">
+
+    <h2>New Assignment</h2>
+
+    <div class="form-grid">
+
+<select
+  [(ngModel)]="filiere_id"
+  (change)="onFiliereChange()"
+>
+        <option value="">
+          Select Filière
+        </option>
+
+        @for(f of filieres; track f.id){
+
+        <option [value]="f.id">
+          {{ f.name }}
+        </option>
+
+        }
+
+      </select>
+
+      <select [(ngModel)]="module_id">
+
+        <option value="">
+          Select Module
+        </option>
+
+        @for(m of modules; track m.id){
+
+        <option [value]="m.id">
+          {{ m.name }}
+        </option>
+
+        }
+
+      </select>
+
+      <select [(ngModel)]="teacher_id">
+
+        <option value="">
+          Select Teacher
+        </option>
+
+        @for(t of teachers; track t.id){
+
+        <option [value]="t.id">
+
+          {{ t.first_name }}
+          {{ t.last_name }}
+
+        </option>
+
+        }
+
+      </select>
+
+    </div>
+
+    <button
+      class="add-btn"
+      (click)="addTeacherModule()"
+    >
+      Assign
+    </button>
+
+  </div>
+
+  <div class="table-card">
+
+    <h2>Assignments</h2>
+
+    <table>
+
+      <thead>
+
+        <tr>
+
+          <th>ID</th>
+
+          <th>Filière</th>
+
+          <th>Module</th>
+
+          <th>Teacher</th>
+
+          <th>Action</th>
+
+        </tr>
+
+      </thead>
+
+      <tbody>
+
+        @for(
+          assignment of assignments;
+          track assignment.id
+        ){
+
+        <tr>
+
+          <td>{{ assignment.id }}</td>
+
+          <td>{{ assignment.filiere }}</td>
+
+          <td>{{ assignment.module }}</td>
+
+          <td>{{ assignment.teacher }}</td>
+
+          <td>
+
+            <button
+              class="delete-btn"
+              (click)="deleteTeacherModule(
+                assignment.id
+              )"
+            >
+              Delete
+            </button>
+
+          </td>
+
+        </tr>
+
+        }
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+</div>

@@ -1,0 +1,73 @@
+<div class="page">
+
+  <h1>
+    📝 Exam
+  </h1>
+
+  <div
+    *ngFor="
+      let question of questions
+    "
+    class="question-card"
+  >
+
+    <h2>
+      {{ question.question_text }}
+    </h2>
+
+    <p class="points">
+      Points:
+      {{ question.points }}
+    </p>
+
+    <div
+      *ngFor="
+        let option of question.options
+      "
+      class="option"
+    >
+
+      <label>
+
+        <input
+          type="radio"
+          [name]="
+            'question-' +
+            question.id
+          "
+          [value]="
+            option.option_text
+          "
+          (change)="
+            selectAnswer(
+              question.id,
+              option.option_text
+            )
+          "
+        >
+
+        {{ option.option_text }}
+
+      </label>
+
+    </div>
+
+  </div>
+
+  <div class="actions">
+
+    <button
+  class="submit-btn"
+  (click)="submitExam()"
+  [disabled]="isSubmitted"
+>
+  {{
+    isSubmitted
+      ? 'Exam Submitted'
+      : '✅ Submit Exam'
+  }}
+</button>
+
+  </div>
+
+</div>

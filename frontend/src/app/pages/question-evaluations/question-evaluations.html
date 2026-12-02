@@ -1,0 +1,71 @@
+<h2>
+Count:
+{{ evaluations.length }}
+</h2>
+<div class="page">
+
+  <h1>
+    Select Evaluation
+  </h1>
+
+  <table>
+
+    <thead>
+
+      <tr>
+
+        <th>
+          Title
+        </th>
+
+        <th>
+          Course
+        </th>
+
+        <th>
+          Action
+        </th>
+
+      </tr>
+
+    </thead>
+
+   <tbody>
+
+<tr
+*ngFor="
+let evaluation
+of evaluations
+"
+>
+
+  <td>
+    {{ evaluation.title }}
+  </td>
+
+  <td>
+    {{ evaluation.filiere_name }}
+    -
+    {{ evaluation.module_name }}
+  </td>
+
+  <td>
+
+    <button
+      class="manage-btn"
+      (click)="manageQuestions(evaluation.id)"
+    >
+
+      Manage Questions
+
+    </button>
+
+  </td>
+
+</tr>
+
+</tbody>
+
+  </table>
+
+</div>

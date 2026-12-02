@@ -1,0 +1,210 @@
+<div class="users-page">
+
+  <div class="header">
+
+    <h1>User Management</h1>
+
+    <p>
+      Create, update and manage platform users
+    </p>
+
+  </div>
+
+  <div class="form-card">
+
+    <h2>
+      {{ selectedUserId ? 'Update User' : 'Add User' }}
+    </h2>
+
+    <div class="form-grid">
+
+      <input
+        type="text"
+        [(ngModel)]="first_name"
+        placeholder="First Name"
+      />
+
+      <input
+        type="text"
+        [(ngModel)]="last_name"
+        placeholder="Last Name"
+      />
+
+      <input
+        type="email"
+        [(ngModel)]="email"
+        placeholder="Email"
+      />
+
+      <input
+        type="password"
+        [(ngModel)]="password"
+        placeholder="Password"
+      />
+
+      <select [(ngModel)]="role">
+
+        <option value="STUDENT">
+          Student
+        </option>
+
+        <option value="TEACHER">
+          Teacher
+        </option>
+
+        <option value="ADMIN">
+          Admin
+        </option>
+
+      </select>
+<div *ngIf="role === 'STUDENT'">
+
+  <select
+    [(ngModel)]="filiere_id"
+  >
+
+    <option
+      [ngValue]="null"
+    >
+      Select Filière
+    </option>
+
+    <option
+      *ngFor="
+      let filiere
+      of filieres
+      "
+      [value]="filiere.id"
+    >
+
+      {{ filiere.name }}
+
+    </option>
+
+  </select>
+
+</div>
+    </div>
+
+    <div class="buttons">
+
+      @if(selectedUserId){
+
+        <button
+          class="update-btn"
+          (click)="updateUser()"
+        >
+          Update User
+        </button>
+
+        <button
+          class="cancel-btn"
+          (click)="cancelEdit()"
+        >
+          Cancel
+        </button>
+
+      }
+
+      @else {
+
+        <button
+          class="add-btn"
+          (click)="addUser()"
+        >
+          Add User
+        </button>
+
+      }
+
+    </div>
+
+  </div>
+
+  <div class="table-card">
+
+    <h2>
+      Users List
+    </h2>
+
+    <table>
+
+      <thead>
+
+        <tr>
+
+          <th>ID</th>
+
+          <th>Name</th>
+
+          <th>Email</th>
+
+          <th>Role</th>
+
+          <th>Actions</th>
+
+        </tr>
+
+      </thead>
+
+      <tbody>
+
+        @for(user of users; track user.id){
+
+        <tr>
+
+          <td>
+            {{ user.id }}
+          </td>
+
+          <td>
+            {{ user.first_name }}
+            {{ user.last_name }}
+          </td>
+
+          <td>
+            {{ user.email }}
+          </td>
+
+          <td>
+
+            <span
+              class="badge"
+              [class.admin]="user.role === 'ADMIN'"
+              [class.teacher]="user.role === 'TEACHER'"
+              [class.student]="user.role === 'STUDENT'"
+            >
+              {{ user.role }}
+            </span>
+
+          </td>
+
+          <td>
+
+            <button
+              class="edit-btn"
+              (click)="selectUser(user)"
+            >
+              Edit
+            </button>
+
+            <button
+              class="delete-btn"
+              (click)="deleteUser(user.id)"
+            >
+              Delete
+            </button>
+
+          </td>
+
+        </tr>
+
+        }
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+</div>

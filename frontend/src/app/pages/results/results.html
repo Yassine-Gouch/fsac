@@ -1,0 +1,106 @@
+<div class="results-page">
+
+  <h1>
+    Evaluation Statistics
+  </h1>
+
+  <select
+    [(ngModel)]="
+      selectedEvaluationId
+    "
+  >
+
+    <option
+      [value]="0"
+    >
+      Select Evaluation
+    </option>
+
+    <option
+      *ngFor="
+      let evaluation
+      of evaluations
+      "
+      [value]="evaluation.id"
+    >
+
+      {{ evaluation.title }}
+
+    </option>
+
+  </select>
+
+  <button
+    (click)="loadStatistics()"
+  >
+    Show Statistics
+  </button>
+
+  <div
+    *ngIf="stats"
+    class="stats-grid"
+  >
+
+    <div class="card">
+
+      <h3>
+        Average Score
+      </h3>
+
+      <h2>
+        {{ stats.average_score }}
+      </h2>
+
+    </div>
+
+    <div class="card">
+
+      <h3>
+        Max Score
+      </h3>
+
+      <h2>
+        {{ stats.max_score }}
+      </h2>
+
+    </div>
+
+    <div class="card">
+
+      <h3>
+        Min Score
+      </h3>
+
+      <h2>
+        {{ stats.min_score }}
+      </h2>
+
+    </div>
+
+    <div class="card">
+
+      <h3>
+        Attempts
+      </h3>
+
+      <h2>
+        {{ stats.total_attempts }}
+      </h2>
+
+    </div>
+
+    <div class="card success">
+
+      <h3>
+        Success Rate
+      </h3>
+
+      <h2>
+        {{ stats.success_rate }}%
+      </h2>
+
+    </div>
+
+  </div>
+
+</div>

@@ -1,0 +1,81 @@
+<div class="layout">
+
+  <app-sidebar></app-sidebar>
+
+  <div class="content">
+
+    <app-navbar></app-navbar>
+
+    <div class="dashboard-header">
+
+      <h1>Admin Dashboard</h1>
+
+      <p>Welcome to Exam Management Platform</p>
+
+    </div>
+
+    <div class="cards">
+
+      <div class="card users">
+        <div class="icon">👥</div>
+        <h3>Users</h3>
+        <h2>{{ usersCount }}</h2>
+      </div>
+
+      <div class="card students">
+        <div class="icon">🎓</div>
+        <h3>Students</h3>
+        <h2>{{ studentsCount }}</h2>
+      </div>
+
+      <div class="card teachers">
+        <div class="icon">👨‍🏫</div>
+        <h3>Teachers</h3>
+        <h2>{{ teachersCount }}</h2>
+      </div>
+
+      <div class="card modules">
+        <div class="icon">📚</div>
+        <h3>Modules</h3>
+        <h2>{{ modulesCount }}</h2>
+      </div>
+
+      <div class="card filieres">
+        <div class="icon">🏫</div>
+        <h3>Filières</h3>
+        <h2>{{ filieresCount }}</h2>
+      </div>
+
+      <div class="card evaluations">
+        <div class="icon">📝</div>
+        <h3>Evaluations</h3>
+        <h2>{{ evaluationsCount }}</h2>
+      </div>
+
+    </div>
+
+    <div class="quick-actions">
+
+      <h2>Quick Actions</h2>
+
+      <div class="actions">
+
+        <a routerLink="/users">
+          Users
+        </a>
+
+        <a routerLink="/filieres">
+          Filières
+        </a>
+
+        <a routerLink="/modules">
+          Modules
+        </a>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

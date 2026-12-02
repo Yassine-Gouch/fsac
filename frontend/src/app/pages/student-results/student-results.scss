@@ -1,0 +1,37 @@
+.result-page {
+
+  display: flex;
+
+  justify-content: center;
+
+  padding: 40px;
+
+}
+
+.result-card {
+
+  background: white;
+
+  padding: 40px;
+
+  border-radius: 20px;
+
+  text-align: center;
+
+  box-shadow:
+    0 10px 30px
+    rgba(0,0,0,.08);
+
+}
+
+.success {
+
+  color: #22c55e;
+
+}
+
+.failed {
+
+  color: #ef4444;
+
+}
