@@ -24,7 +24,68 @@ const getAllAttempts = () => {
     );
   });
 };
+const hasAttempt =
+(studentId, evaluationId) => {
 
+  return new Promise(
+    (resolve, reject) => {
+
+      db.query(
+        `
+        SELECT *
+        FROM attempts
+        WHERE student_id = ?
+        AND evaluation_id = ?
+        AND submitted_at IS NOT NULL
+        `,
+        [
+          studentId,
+          evaluationId
+        ],
+        (err, results) => {
+
+          if (err)
+            return reject(err);
+
+          resolve(
+            results.length > 0
+          );
+
+        }
+      );
+
+    }
+  );
+
+};
+const getStudentAttempts =
+(studentId) => {
+
+  return new Promise(
+    (resolve, reject) => {
+
+      db.query(
+        `
+        SELECT *
+        FROM attempts
+        WHERE student_id = ?
+        AND submitted_at IS NOT NULL
+        `,
+        [studentId],
+        (err, results) => {
+
+          if (err)
+            return reject(err);
+
+          resolve(results);
+
+        }
+      );
+
+    }
+  );
+
+};
 // CREATE
 const createAttempt = (student_id, evaluation_id) => {
   return new Promise((resolve, reject) => {
@@ -142,4 +203,7 @@ module.exports = {
   submitAttempt,
   deleteAttempt,
   calculateAttemptScore,
+  hasAttempt,
+  getStudentAttempts
+  
 };

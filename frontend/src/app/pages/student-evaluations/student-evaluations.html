@@ -37,13 +37,27 @@
       {{ evaluation.total_score }}
     </p>
 
-    <button
-      class="start-btn"
-      (click)="startExam(evaluation)"
-    >
-      🚀 Start Exam
-    </button>
+   <button
+  *ngIf="
+    !submittedEvaluations.includes(
+      evaluation.id
+    )
+  "
+  (click)="startExam(evaluation)"
+>
+  🚀 Start Exam
+</button>
 
+<button
+  *ngIf="
+    submittedEvaluations.includes(
+      evaluation.id
+    )
+  "
+  disabled
+>
+  ✅ Submitted
+</button>
   </div>
 
 </div>

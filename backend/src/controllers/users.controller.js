@@ -15,35 +15,54 @@ const getUsers = async (req, res) => {
 };
 
 const addUser = async (req, res) => {
+
   try {
+
     const {
       first_name,
       last_name,
       email,
       password,
       role,
+      filiere_id
     } = req.body;
 
-    const hashedPassword = await bcrypt.hash(password, 10);
+    const hashedPassword =
+      await bcrypt.hash(
+        password,
+        10
+      );
 
     await createUser({
+
       first_name,
       last_name,
       email,
-      password: hashedPassword,
+
+      password:
+        hashedPassword,
+
       role,
+
+      filiere_id
+
     });
 
     res.status(201).json({
-      message: "User created successfully",
+      message:
+        "User created successfully"
     });
-  } catch (error) {
-    res.status(500).json({
-      message: error.message,
-    });
-  }
-};
 
+  } catch (error) {
+
+    res.status(500).json({
+      message:
+        error.message
+    });
+
+  }
+
+};
 const updateUserById = async (req, res) => {
   try {
     const { id } = req.params;

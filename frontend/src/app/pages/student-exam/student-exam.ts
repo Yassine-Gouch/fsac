@@ -7,7 +7,10 @@ import {
 import {
   CommonModule
 } from '@angular/common';
+import {
 
+  NgZone
+} from '@angular/core';
 import {
   ActivatedRoute,
   Router
@@ -41,7 +44,13 @@ implements OnInit {
 
   evaluationId = 0;
   attemptId = 0;
+timeLeft = 0;
 
+minutes = 0;
+
+seconds = 0;
+
+timer: any;
   questions: any[] = [];
 
   selectedAnswers: any = {};
@@ -55,7 +64,8 @@ implements OnInit {
     private optionsService: OptionsService,
     private answersService: AnswersService,
     private attemptsService: AttemptsService,
-    private cdr: ChangeDetectorRef
+    private cdr: ChangeDetectorRef,
+    private zone: NgZone
   ) {}
 
   ngOnInit(): void {
@@ -80,51 +90,101 @@ implements OnInit {
 
   loadQuestions() {
 
-    this.questionsService
-      .getQuestionsByEvaluation(
-        this.evaluationId
-      )
-      .subscribe({
+  this.questionsService
+    .getQuestionsByEvaluation(
+      this.evaluationId
+    )
+    .subscribe({
 
-        next: (res: any) => {
+      next: (res: any) => {
 
-          this.questions = [...res];
+        this.questions = [...res];
 
-          this.questions.forEach(
-            (question: any) => {
+        // TIMER
 
-              this.optionsService
-                .getOptionsByQuestion(
-                  question.id
-                )
-                .subscribe({
+        this.timeLeft = 60 * 60;
 
-                  next: (
-                    options: any
-                  ) => {
+        this.startTimer();
 
-                    question.options =
-                      options;
+        this.questions.forEach(
+          (question: any) => {
 
-                    this.cdr.detectChanges();
+            this.optionsService
+              .getOptionsByQuestion(
+                question.id
+              )
+              .subscribe({
 
-                  }
+                next: (
+                  options: any
+                ) => {
 
-                });
+                  question.options =
+                    options;
 
-            });
+                  this.cdr.detectChanges();
 
-        },
+                },
 
-        error: (err: any) => {
+                error: (
+                  err: any
+                ) => {
 
-          console.log(err);
+                  console.log(err);
 
-        }
+                }
 
-      });
+              });
 
-  }
+          });
+
+      },
+
+      error: (err: any) => {
+
+        console.log(err);
+
+      }
+
+    });
+
+}
+startTimer() {
+
+  this.timer =
+    setInterval(() => {
+
+      if (this.timeLeft <= 0) {
+
+        clearInterval(
+          this.timer
+        );
+
+        alert(
+          'Time is over. Exam submitted automatically.'
+        );
+
+        this.submitExam();
+
+        return;
+
+      }
+
+      this.timeLeft--;
+
+      this.minutes =
+        Math.floor(
+          this.timeLeft / 60
+        );
+
+      this.seconds =
+        this.timeLeft % 60;
+
+      this.cdr.detectChanges();
+
+    }, 1000);
+
+}
 
   selectAnswer(
     questionId: number,
@@ -136,84 +196,140 @@ implements OnInit {
     ] = value;
 
   }
+toggleAnswer(
+  questionId: number,
+  option: string,
+  checked: boolean
+) {
 
-  submitExam() {
+  if (
+    !this.selectedAnswers[
+      questionId
+    ]
+  ) {
 
-    if (this.isSubmitted) {
-      return;
-    }
-
-    this.isSubmitted = true;
-
-    const entries =
-      Object.entries(
-        this.selectedAnswers
-      );
-
-    if (entries.length === 0) {
-      alert(
-        'Select at least one answer'
-      );
-      return;
-    }
-
-    const promises =
-      entries.map(
-        ([questionId, answer]) => {
-
-          return this.answersService
-            .addAnswer({
-
-              attempt_id:
-                this.attemptId,
-
-              question_id:
-                Number(
-                  questionId
-                ),
-
-              selected_answer:
-                answer
-
-            })
-            .toPromise();
-
-        }
-      );
-
-    Promise.all(promises)
-      .then(() => {
-
-        this.attemptsService
-          .submitAttempt(
-            this.attemptId
-          )
-          .subscribe({
-
-            next: () => {
-
-              this.router.navigate([
-                '/student-result',
-                this.attemptId
-              ]);
-
-            },
-
-            error: (err: any) => {
-
-              console.log(err);
-
-            }
-
-          });
-
-      })
-      .catch((err) => {
-
-        console.log(err);
-
-      });
+    this.selectedAnswers[
+      questionId
+    ] = [];
 
   }
+
+  if (checked) {
+
+    this.selectedAnswers[
+      questionId
+    ].push(option);
+
+  } else {
+
+    this.selectedAnswers[
+      questionId
+    ] =
+    this.selectedAnswers[
+      questionId
+    ].filter(
+      (x: string) =>
+      x !== option
+    );
+
+  }
+
+}
+
+submitExam() {
+clearInterval(
+  this.timer
+);
+  if (this.isSubmitted) {
+    return;
+  }
+
+  this.isSubmitted = true;
+
+  const entries =
+    Object.entries(
+      this.selectedAnswers
+    );
+
+  if (entries.length === 0) {
+
+    alert(
+      'Select at least one answer'
+    );
+
+    this.isSubmitted = false;
+
+    return;
+
+  }
+
+  const promises =
+    entries.map(
+      ([questionId, answer]) => {
+
+        return this.answersService
+          .addAnswer({
+
+            attempt_id:
+              this.attemptId,
+
+            question_id:
+              Number(
+                questionId
+              ),
+
+            selected_answer:
+              Array.isArray(answer)
+                ? answer.join(',')
+                : answer
+
+          })
+          .toPromise();
+
+      }
+    );
+
+  Promise.all(promises)
+
+    .then(() => {
+
+      this.attemptsService
+        .submitAttempt(
+          this.attemptId
+        )
+        .subscribe({
+
+          next: () => {
+
+            this.router.navigate([
+              '/student-result',
+              this.attemptId
+            ]);
+
+          },
+
+          error: (err: any) => {
+
+            console.log(err);
+
+            this.isSubmitted =
+              false;
+
+          }
+
+        });
+
+    })
+
+    .catch((err) => {
+
+      console.log(err);
+
+      this.isSubmitted =
+        false;
+
+    });
+
+}
 
 }

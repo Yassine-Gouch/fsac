@@ -2,38 +2,35 @@ const db = require("../config/db");
 
 // GET ALL
 const getAllEvaluations = () => {
-  return new Promise((resolve, reject) => {
-    db.query(
-      `
-      SELECT
 
-e.*,
+  return new Promise(
+    (resolve, reject) => {
 
-m.name AS module_name,
+      db.query(
+        `
+        SELECT
+          e.*,
+          m.name AS module_name
+        FROM evaluations e
 
-f.name AS filiere_name
+        JOIN modules m
+        ON e.module_id = m.id
 
-FROM evaluations e
+        ORDER BY e.id DESC
+        `,
+        (err, results) => {
 
-JOIN modules m
-ON e.module_id = m.id
+          if (err)
+            return reject(err);
 
-JOIN teacher_assignments ta
-ON ta.module_id = e.module_id
+          resolve(results);
 
-AND ta.teacher_id = e.teacher_id
+        }
+      );
 
-JOIN filieres f
-ON ta.filiere_id = f.id
+    }
+  );
 
-ORDER BY e.id DESC
-      `,
-      (err, results) => {
-        if (err) return reject(err);
-        resolve(results);
-      }
-    );
-  });
 };
 const getStudentEvaluations =
 (studentId) => {
@@ -74,9 +71,47 @@ const getStudentEvaluations =
   );
 
 };
+const getTeacherEvaluations =
+(teacherId) => {
+
+  return new Promise(
+    (resolve, reject) => {
+
+      db.query(
+        `
+        SELECT
+          e.*,
+          m.name AS module_name
+        FROM evaluations e
+
+        JOIN modules m
+        ON e.module_id = m.id
+
+        WHERE e.teacher_id = ?
+
+        ORDER BY e.id DESC
+        `,
+        [teacherId],
+
+        (err, results) => {
+
+          if (err)
+            return reject(err);
+
+          resolve(results);
+
+        }
+      );
+
+    }
+  );
+
+};
 // CREATE
 const createEvaluation = (data) => {
+
   return new Promise((resolve, reject) => {
+
     db.query(
       `
       INSERT INTO evaluations
@@ -102,14 +137,75 @@ const createEvaluation = (data) => {
         data.start_date,
         data.end_date,
         data.module_id,
-        data.teacher_id,
+        data.teacher_id
       ],
       (err, result) => {
-        if (err) return reject(err);
-        resolve(result);
+
+        if (err)
+          return reject(err);
+
+        const evaluationId =
+          result.insertId;
+
+        db.query(
+          `
+          SELECT filiere_id
+          FROM teacher_assignments
+          WHERE teacher_id = ?
+          AND module_id = ?
+          `,
+          [
+            data.teacher_id,
+            data.module_id
+          ],
+          (err2, filieres) => {
+
+            if (err2)
+              return reject(err2);
+
+            if (
+              filieres.length === 0
+            ) {
+              return resolve(result);
+            }
+
+            const values =
+              filieres.map(
+                (f) => [
+                  evaluationId,
+                  f.filiere_id
+                ]
+              );
+
+            db.query(
+              `
+              INSERT INTO
+              evaluation_filieres
+              (
+                evaluation_id,
+                filiere_id
+              )
+              VALUES ?
+              `,
+              [values],
+              (err3) => {
+
+                if (err3)
+                  return reject(err3);
+
+                resolve(result);
+
+              }
+            );
+
+          }
+        );
+
       }
     );
+
   });
+
 };
 
 // UPDATE
@@ -168,4 +264,5 @@ module.exports = {
   updateEvaluation,
   deleteEvaluation,
   getStudentEvaluations,
+  getTeacherEvaluations,
 };

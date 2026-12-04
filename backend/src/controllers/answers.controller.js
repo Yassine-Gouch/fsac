@@ -18,17 +18,37 @@ const getAnswers = async (req, res) => {
 };
 
 const addAnswer = async (req, res) => {
+
   try {
-    await createAnswer(req.body);
+
+    console.log(
+      'ANSWER BODY =>',
+      req.body
+    );
+
+    await createAnswer(
+      req.body
+    );
 
     res.status(201).json({
-      message: "Answer created successfully",
+      message:
+      "Answer created successfully",
     });
+
   } catch (error) {
+
+    console.log(
+      'ANSWER ERROR =>',
+      error
+    );
+
     res.status(500).json({
-      message: error.message,
+      message:
+      error.message,
     });
+
   }
+
 };
 
 const updateAnswerById = async (req, res) => {

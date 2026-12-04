@@ -6,6 +6,7 @@ import {
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ChangeDetectorRef } from '@angular/core';
+import { Sidebar } from '../../layout/sidebar/sidebar';
 
 import { UsersService }
 from '../../services/users';
@@ -24,7 +25,8 @@ from '../../services/teacher-modules.ts';
   standalone: true,
   imports: [
     CommonModule,
-    FormsModule
+    FormsModule,
+    Sidebar
   ],
   templateUrl: './teacher-modules.html',
   styleUrl: './teacher-modules.scss'

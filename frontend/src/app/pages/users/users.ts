@@ -4,7 +4,8 @@ import { UsersService } from '../../services/users';
 import {
   ChangeDetectorRef
 } from '@angular/core';
-
+import { Sidebar }
+from '../../layout/sidebar/sidebar';
 import { FormsModule } from '@angular/forms';
 
 import { FilieresService }
@@ -14,7 +15,8 @@ from '../../services/filieres';
   standalone: true,
   imports: [
     CommonModule,
-    FormsModule
+    FormsModule,
+    Sidebar
   ],
   templateUrl: './users.html',
   styleUrl: './users.scss'
@@ -22,7 +24,7 @@ from '../../services/filieres';
 export class UsersComponent implements OnInit {
 filieres: any[] = [];
 
-filiere_id: number | null = null;
+filiere_id = '';
   users: any[] = [];
   first_name = '';
 last_name = '';
@@ -131,8 +133,8 @@ loadFilieres() {
       role:
         this.role,
 
-      filiere_id:
-        this.filiere_id
+     filiere_id:
+      this.filiere_id
 
     })
     .subscribe({
@@ -151,7 +153,6 @@ loadFilieres() {
 
         this.role = 'STUDENT';
 
-        this.filiere_id = null;
 
       },
 

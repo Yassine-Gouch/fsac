@@ -27,7 +27,8 @@ export class StudentEvaluations
 implements OnInit {
 
   evaluations: any[] = [];
-
+submittedEvaluations:
+number[] = [];
   constructor(
     private evaluationsService:
     EvaluationsService,
@@ -40,11 +41,40 @@ implements OnInit {
   ) {}
 
   ngOnInit(): void {
-
+ this.loadAttempts();
     this.loadEvaluations();
 
   }
+loadAttempts() {
 
+  this.attemptsService
+    .getMyAttempts()
+    .subscribe({
+
+      next: (res: any) => {
+
+        console.log(
+          'ATTEMPTS',
+          res
+        );
+
+        this.submittedEvaluations =
+          res.map(
+            (x: any) =>
+              x.evaluation_id
+          );
+
+      },
+
+      error: (err: any) => {
+
+        console.log(err);
+
+      }
+
+    });
+
+}
   loadEvaluations() {
 
    this.evaluationsService
@@ -65,22 +95,12 @@ implements OnInit {
   });
 
   }
-startExam(
+  startExam(
   evaluation: any
 ) {
 
-  const studentId =
-    Number(
-      localStorage.getItem(
-        'userId'
-      )
-    );
-
   this.attemptsService
     .createAttempt({
-
-      student_id:
-        studentId,
 
       evaluation_id:
         evaluation.id
@@ -91,10 +111,26 @@ startExam(
       next: (res: any) => {
 
         this.router.navigate([
+
           '/student-exam',
+
           evaluation.id,
+
           res.attempt_id
+
         ]);
+
+      },
+
+      error: (err: any) => {
+
+        alert(
+
+          err.error.message ||
+
+          'You already submitted this evaluation'
+
+        );
 
       }
 

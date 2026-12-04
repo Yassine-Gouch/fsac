@@ -16,9 +16,7 @@ export class EvaluationsService {
   private getHeaders() {
 
     const token =
-      localStorage.getItem(
-        'token'
-      ) || '';
+      localStorage.getItem('token') || '';
 
     return {
       Authorization:
@@ -31,6 +29,18 @@ export class EvaluationsService {
 
     return this.http.get(
       this.apiUrl,
+      {
+        headers:
+          this.getHeaders()
+      }
+    );
+
+  }
+
+  getTeacherEvaluations() {
+
+    return this.http.get(
+      `${this.apiUrl}/teacher`,
       {
         headers:
           this.getHeaders()

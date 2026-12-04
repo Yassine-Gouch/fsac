@@ -1,13 +1,24 @@
 <div class="page">
+<div class="timer">
 
+  ⏱️
+
+  {{ minutes }}
+  :
+
+  {{
+    seconds
+      .toString()
+      .padStart(2,'0')
+  }}
+
+</div>
   <h1>
     📝 Exam
   </h1>
 
   <div
-    *ngFor="
-      let question of questions
-    "
+    *ngFor="let question of questions"
     class="question-card"
   >
 
@@ -20,35 +31,111 @@
       {{ question.points }}
     </p>
 
+    <!-- SHORT ANSWER -->
+
     <div
-      *ngFor="
-        let option of question.options
+      *ngIf="
+        question.question_type ===
+        'SHORT_ANSWER'
       "
-      class="option"
     >
 
-      <label>
+      <textarea
+        rows="4"
+        class="answer-box"
+        placeholder="Write your answer..."
+        (input)="
+          selectAnswer(
+            question.id,
+            $any($event.target).value
+          )
+        "
+      ></textarea>
 
-        <input
-          type="radio"
-          [name]="
-            'question-' +
-            question.id
-          "
-          [value]="
-            option.option_text
-          "
-          (change)="
-            selectAnswer(
-              question.id,
+    </div>
+
+    <!-- TRUE FALSE + QCM SINGLE -->
+
+    <div
+      *ngIf="
+        question.question_type ===
+        'TRUE_FALSE'
+        ||
+        question.question_type ===
+        'QCM_SINGLE'
+      "
+    >
+
+      <div
+        *ngFor="
+          let option
+          of question.options
+        "
+        class="option"
+      >
+
+        <label>
+
+          <input
+            type="radio"
+            [name]="
+              'question-' +
+              question.id
+            "
+            [value]="
               option.option_text
-            )
-          "
-        >
+            "
+            (change)="
+              selectAnswer(
+                question.id,
+                option.option_text
+              )
+            "
+          >
 
-        {{ option.option_text }}
+          {{ option.option_text }}
 
-      </label>
+        </label>
+
+      </div>
+
+    </div>
+
+    <!-- QCM MULTIPLE -->
+
+    <div
+      *ngIf="
+        question.question_type ===
+        'QCM_MULTIPLE'
+      "
+    >
+
+      <div
+        *ngFor="
+          let option
+          of question.options
+        "
+        class="option"
+      >
+
+        <label>
+
+          <input
+            type="checkbox"
+            (change)="
+              toggleAnswer(
+                question.id,
+                option.option_text,
+                $any($event.target).checked
+              )
+            "
+          >
+
+          {{ option.option_text }}
+
+        </label>
+
+      </div>
 
     </div>
 
@@ -57,16 +144,18 @@
   <div class="actions">
 
     <button
-  class="submit-btn"
-  (click)="submitExam()"
-  [disabled]="isSubmitted"
->
-  {{
-    isSubmitted
-      ? 'Exam Submitted'
-      : '✅ Submit Exam'
-  }}
-</button>
+      class="submit-btn"
+      (click)="submitExam()"
+      [disabled]="isSubmitted"
+    >
+
+      {{
+        isSubmitted
+          ? 'Exam Submitted'
+          : '✅ Submit Exam'
+      }}
+
+    </button>
 
   </div>
 

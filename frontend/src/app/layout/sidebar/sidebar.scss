@@ -1,24 +1,137 @@
 .sidebar {
-  width: 260px;
-  height: 100vh;
-  background: #0f172a;
-  padding: 20px;
+
+  position: fixed;
+
+  top: 0;
+
+  left: -10px;
+
+  width: 280px;
+
+  height: 95vh;
+
+  background:
+    linear-gradient(
+      180deg,
+      #0f172a,
+      #1e293b
+    );
+
+  color: white;
+
+  display: flex;
+
+  flex-direction: column;
+
+  justify-content: space-between;
+
+  padding: 25px ;
+
+  box-shadow:
+    5px 0 25px
+    rgba(0,0,0,.2);
+
+  z-index: 999;
+
 }
 
-.sidebar h2 {
-  color: white;
+.logo {
+
+  text-align: center;
+
   margin-bottom: 30px;
+
 }
 
-.sidebar a {
-  display: block;
+.logo h2 {
+
+  margin: 0;
+
+  font-size: 24px;
+
+}
+
+.logo p {
+
+  margin-top: 8px;
+
+  color: #94a3b8;
+
+  font-size: 14px;
+
+}
+
+nav {
+
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 10px;
+
+}
+
+nav a {
+
   color: white;
+
   text-decoration: none;
-  padding: 12px;
-  margin-bottom: 10px;
-  border-radius: 8px;
+
+  padding: 14px 18px;
+
+  border-radius: 14px;
+
+  transition: .3s;
+
+  font-weight: 500;
+
 }
 
-.sidebar a:hover {
-  background: #1e293b;
+nav a:hover {
+
+  background:
+    rgba(255,255,255,.1);
+
+  transform:
+    translateX(8px);
+
+}
+
+.active {
+
+  background:
+    linear-gradient(
+      135deg,
+      #2563eb,
+      #4f46e5
+    );
+
+}
+
+.logout {
+
+  margin-top: auto;
+
+  padding-top: 20px;
+
+}
+
+.logout a {
+
+  display: block;
+
+  color: #f87171;
+
+  text-decoration: none;
+
+  padding: 14px;
+
+  border-radius: 14px;
+
+}
+.logout a:hover {
+
+  background:
+    rgba(248,113,113,.15);
+
 }

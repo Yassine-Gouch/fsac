@@ -8,13 +8,16 @@ import {
   PLATFORM_ID
 } from '@angular/core';
 import { ChangeDetectorRef } from '@angular/core';
+import { Sidebar } from '../../layout/sidebar/sidebar';
+
 import { isPlatformBrowser } from '@angular/common';
 @Component({
   selector: 'app-filieres',
   standalone: true,
   imports: [
     CommonModule,
-    FormsModule
+    FormsModule,
+    Sidebar
   ],
   templateUrl: './filieres.html',
   styleUrl: './filieres.scss'

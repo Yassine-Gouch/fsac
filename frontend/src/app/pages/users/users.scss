@@ -1,4 +1,11 @@
 .users-page {
+
+  margin-left: 300px;
+
+  padding: 30px;
+
+}
+.users-page {
   padding: 30px;
   background: #f8fafc;
   min-height: 100vh;
@@ -123,4 +130,24 @@ td {
 
 tr:hover {
   background: #f8fafc;
+}
+.sidebar {
+
+  position: fixed;
+
+  left: 0;
+
+  top: 0;
+
+  width: 280px;
+
+  height: 100vh;
+
+}
+.content {
+
+  margin-left: 280px;
+
+  padding: 30px;
+
 }

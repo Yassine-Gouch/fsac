@@ -99,3 +99,40 @@ h1 {
   background: #16a34a;
 
 }
+
+.answer-box {
+
+  width: 100%;
+
+  padding: 12px;
+
+  border: 1px solid #ddd;
+
+  border-radius: 8px;
+
+  resize: vertical;
+
+}
+.timer {
+
+  position: sticky;
+
+  top: 20px;
+
+  background: #ef4444;
+
+  color: white;
+
+  padding: 12px;
+
+  border-radius: 10px;
+
+  margin-bottom: 20px;
+
+  font-size: 22px;
+
+  font-weight: bold;
+
+  text-align: center;
+
+}

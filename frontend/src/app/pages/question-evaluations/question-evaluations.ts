@@ -41,7 +41,7 @@ implements OnInit {
  loadEvaluations() {
 
   this.evaluationsService
-    .getEvaluations()
+    .getTeacherEvaluations()
     .subscribe({
 
       next: (res: any) => {

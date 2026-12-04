@@ -8,8 +8,13 @@ const {
   addAttempt,
   submitAttemptById,
   deleteAttemptById,
+  getMyAttempts
 } = require("../controllers/attempts.controller");
-
+router.get(
+  '/my',
+  verifyToken,
+  getMyAttempts
+);
 router.get("/", verifyToken, getAttempts);
 
 router.post("/", verifyToken, addAttempt);

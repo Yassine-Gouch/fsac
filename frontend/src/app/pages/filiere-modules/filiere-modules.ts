@@ -6,6 +6,7 @@ import {
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ChangeDetectorRef } from '@angular/core';
+import { Sidebar } from '../../layout/sidebar/sidebar';
 
 import { FilieresService }
 from '../../services/filieres';
@@ -21,7 +22,8 @@ from '../../services/filiere-modules.service';
   standalone: true,
   imports: [
     CommonModule,
-    FormsModule
+    FormsModule,
+    Sidebar
   ],
   templateUrl: './filiere-modules.html',
   styleUrl: './filiere-modules.scss'

@@ -32,7 +32,22 @@ export class AttemptsService {
     );
 
   }
+getMyAttempts() {
 
+  const token =
+    localStorage.getItem('token') || '';
+
+  return this.http.get(
+    `${this.apiUrl}/my`,
+    {
+      headers: {
+        Authorization:
+          `Bearer ${token}`
+      }
+    }
+  );
+
+}
   submitAttempt(
     id: number
   ) {

@@ -2,6 +2,7 @@ import {
   Component,
   OnInit
 } from '@angular/core';
+import { Sidebar } from '../../layout/sidebar/sidebar';
 
 import { CommonModule } from '@angular/common';
 
@@ -17,7 +18,8 @@ from '../../services/modules';
   standalone: true,
   imports: [
     CommonModule,
-    FormsModule
+    FormsModule,
+    Sidebar
   ],
   templateUrl: './modules.html',
   styleUrl: './modules.scss'
